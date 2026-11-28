@@ -277,10 +277,8 @@ html.intro-on .ce-cartbtn{display:none}
       <p style="margin: 0; font-size: 14px; line-height: 20px; color: #6e5e4e">Holiday orders close December 15.</p>
     </div>
     <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
-      <!-- PHOTO: replace this frame's contents with <img src="hero.jpg" alt="A Casa Eme holiday basket" style="width:100%;height:100%;object-fit:cover;border-radius:6px"> -->
-      <div class="ce-photo" style="width: 100%; max-width: 440px; aspect-ratio: 1 / 1; background: rgba(239,230,214,.78); border-radius: 8px; border: 2px solid #a8823a; outline: 1px solid #a8823a; outline-offset: 8px; margin: 10px; padding: 24px; box-sizing: border-box">
-        <img src="casa-eme-monogram.png" alt="" style="width: 58%; height: auto">
-        <span>Hecho a mano · San Antonio</span>
+      <div class="ce-hero-photo" style="width: 100%; max-width: 440px; aspect-ratio: 1 / 1; border-radius: 8px; border: 2px solid #a8823a; outline: 1px solid #a8823a; outline-offset: 8px; margin: 10px; overflow: hidden; box-sizing: border-box; background: #efe6d6">
+        <img src="hero.jpg" alt="A Casa Eme holiday basket wrapped with red and green plaid ribbon and pine sprigs" width="1086" height="1086" style="display: block; width: 100%; height: 100%; object-fit: cover">
       </div>
     </div>
   </section>
@@ -360,7 +358,7 @@ html.intro-on .ce-cartbtn{display:none}
         <h2 style="margin: 0; font-family: Lora, Georgia, serif; font-weight: 700; font-size: 34px; line-height: 40px">Need something just for them?</h2>
         <p style="margin: 0; font-size: 16px; line-height: 24px">Birthdays, new babies, get-well, a thank-you for a neighbor. Tell us who it's for and your budget, and we'll build it around them.</p>
       </div>
-      <a href="#order" style="background: #f7f2e9; color: #3b2b1e; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: 8px">Ask for a custom basket</a>
+      <a href="#order" data-helper="custom" style="background: #f7f2e9; color: #3b2b1e; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: 8px">Ask for a custom basket</a>
     </div>
   </section>
 
@@ -566,6 +564,10 @@ html.intro-on .ce-cartbtn{display:none}
     }
   }
   function setQty(k, q) { if (q > 0) cart[k] = Math.min(q, 50); else delete cart[k]; save(); render(); }
+  window.CasaEmeCart = {
+    add: function (k, n) { if (!PRODUCTS[k]) return; setQty(k, (cart[k] || 0) + (n || 1)); var cb = $('cartBtn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); },
+    open: function () { openCart(); }
+  };
 
   // drawer open/close
   var lastFocus = null;
@@ -650,6 +652,406 @@ html.intro-on .ce-cartbtn{display:none}
   });
   var saved = 'en'; try { saved = localStorage.getItem('casaEmeLang') || 'en'; } catch (e) {}
   setLang(saved);
+})();
+</script>
+<!-- ===== Casa Eme helper (chat assistant). Ideas and questions are emailed to casaemeliving@gmail.com by FormSubmit. ===== -->
+<style>
+.ce-hbtn{position:fixed;left:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;background:#3b2b1e;color:#f7f2e9;border:1px solid #a8823a;border-radius:999px;padding:10px 16px;min-height:48px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(59,43,30,.25)}
+.ce-hbtn svg{width:20px;height:20px}
+html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
+.ce-hnudge{position:fixed;left:16px;bottom:76px;z-index:40;max-width:240px;background:#f7f2e9;border:1px solid #a8823a;border-radius:10px;padding:12px 36px 12px 14px;font:14px/20px Inter,system-ui,sans-serif;color:#3b2b1e;box-shadow:0 6px 18px rgba(59,43,30,.18);cursor:pointer;animation:ce-hin .35s ease}
+.ce-hnudge button{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:none;color:#6e5e4e;font-size:18px;cursor:pointer}
+@keyframes ce-hin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ce-hpanel{position:fixed;left:16px;bottom:76px;z-index:46;width:min(390px,calc(100vw - 32px));height:min(580px,calc(100vh - 100px));display:flex;flex-direction:column;background:#f7f2e9 url(paper.jpg) center/cover;border:2px solid #a8823a;border-radius:12px;box-shadow:0 12px 36px rgba(59,43,30,.3);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#3b2b1e}
+.ce-hpanel[hidden]{display:none}
+.ce-hhead{display:flex;align-items:center;gap:10px;padding:12px 8px 12px 14px;background:#3b2b1e;color:#f7f2e9}
+.ce-hhead img{width:38px;height:38px;border-radius:50%;background:#f7f2e9;padding:3px;box-sizing:border-box;object-fit:contain}
+.ce-hhead b{display:block;font:700 17px Lora,Georgia,serif}
+.ce-hhead small{display:block;font-size:12px;color:#e0d3bc}
+.ce-hhead button{margin-left:auto;width:40px;height:40px;border:0;background:none;color:#f7f2e9;font-size:22px;cursor:pointer;border-radius:6px}
+.ce-hlog{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.ce-hmsg{max-width:86%;padding:10px 13px;border-radius:12px;font-size:14.5px;line-height:21px;white-space:pre-line;overflow-wrap:anywhere}
+.ce-hmsg.bot{align-self:flex-start;background:#fffaf1;border:1px solid #e0d3bc;border-bottom-left-radius:4px}
+.ce-hmsg.me{align-self:flex-end;background:#3b2b1e;color:#f7f2e9;border-bottom-right-radius:4px}
+.ce-hmsg strong{color:#7e5f24}
+.ce-hmsg.me strong{color:#f7f2e9}
+.ce-htyping{align-self:flex-start;color:#6e5e4e;font-size:13px;padding:2px 4px}
+.ce-hchips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 4px}
+.ce-hchip{background:#f7f2e9;border:1.5px solid #7e5f24;color:#7e5f24;border-radius:999px;padding:8px 14px;min-height:40px;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.ce-hchip:hover,.ce-hchip:focus-visible{background:#7e5f24;color:#f7f2e9}
+.ce-hchip.main{background:#3b2b1e;border-color:#3b2b1e;color:#f7f2e9}
+.ce-hform{display:flex;gap:8px;padding:10px;border-top:1px solid #e0d3bc;background:rgba(247,242,233,.95)}
+.ce-hform input{flex:1;min-width:0;padding:10px 12px;border:1px solid #b9a894;border-radius:8px;background:#fff;font-size:16px;min-height:44px;box-sizing:border-box;color:#3b2b1e}
+.ce-hform button{border:0;background:#3b2b1e;color:#f7f2e9;border-radius:8px;padding:0 16px;min-height:44px;font-weight:600;cursor:pointer}
+@media (max-width:520px){.ce-hpanel{left:0;right:0;bottom:0;width:100%;height:min(88vh,100%);border-radius:14px 14px 0 0;border-width:2px 0 0}}
+</style>
+
+<button type="button" class="ce-hbtn" id="ceHelpBtn" aria-controls="ceHelp" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+  <span id="ceHelpBtnLabel">Need help choosing?</span>
+</button>
+<div class="ce-hnudge" id="ceHelpNudge" hidden><span id="ceHelpNudgeText"></span><button type="button" aria-label="Close">×</button></div>
+<section class="ce-hpanel" id="ceHelp" role="dialog" aria-labelledby="ceHelpTitle" hidden>
+  <div class="ce-hhead">
+    <img src="casa-eme-monogram.png" alt="">
+    <div><b id="ceHelpTitle">Casa Eme helper</b><small id="ceHelpSub"></small></div>
+    <button type="button" id="ceHelpClose" aria-label="Close">×</button>
+  </div>
+  <div class="ce-hlog" id="ceHelpLog" aria-live="polite"></div>
+  <form class="ce-hform" id="ceHelpForm" autocomplete="off">
+    <input type="text" id="ceHelpInput" maxlength="600" aria-label="Type a message">
+    <button type="submit" id="ceHelpSend">Send</button>
+  </form>
+</section>
+
+<script>
+(function () {
+  var INBOX = 'https://formsubmit.co/ajax/casaemeliving@gmail.com';
+  var lang = (document.documentElement.lang === 'es') ? 'es' : 'en';
+  function L(en, es) { return lang === 'es' ? es : en; }
+  function $(id) { return document.getElementById(id); }
+  var log = $('ceHelpLog'), panel = $('ceHelp'), btn = $('ceHelpBtn'), input = $('ceHelpInput');
+
+  var BASKETS = {
+    petite:       { en: 'Petite', es: 'Petite', price: 45, d_en: 'a mug, cocoa, a candle and a sweet treat', d_es: 'una taza, chocolate caliente, una vela y un dulce' },
+    classic:      { en: 'Classic', es: 'Clásica', price: 70, d_en: 'snacks, coffee or tea, a candle and a small decor piece', d_es: 'botanas, café o té, una vela y un detalle decorativo' },
+    housewarming: { en: 'Housewarming', es: 'Casa nueva', price: 95, d_en: 'a cutting board or tea towel, local San Antonio treats and a candle', d_es: 'una tabla para picar o un trapo de cocina, golosinas locales de San Antonio y una vela' },
+    grand:        { en: 'Grand', es: 'Grande', price: 120, d_en: 'the full spread for families and offices', d_es: 'el surtido completo para familias y oficinas' }
+  };
+  var OCC = [
+    ['holiday', 'Holidays', 'Fiestas'], ['teacher', 'A teacher', 'Un maestro'], ['thanks', 'Thank-you', 'Agradecimiento'],
+    ['home', 'New home / closing', 'Casa nueva / cierre'], ['birthday', 'Birthday', 'Cumpleaños'],
+    ['office', 'Office or clients', 'Oficina o clientes'], ['other', 'Something else', 'Otra ocasión']
+  ];
+  var BUDGET = [['lt60', 'Under $60', 'Menos de $60'], ['60', '$60–$90', '$60–$90'], ['90', '$90–$120', '$90–$120'], ['120', '$120+', '$120 o más'], ['unsure', 'Not sure yet', 'Aún no sé']];
+  var REASON = {
+    holiday: ['We can wrap it in holiday plaid ribbon and greenery.', 'La podemos envolver con listón navideño de cuadros y ramitas de pino.'],
+    teacher: ['A sweet, simple thank-you that fits right on a teacher\'s desk.', 'Un detalle dulce y sencillo que cabe en el escritorio del maestro.'],
+    thanks: ['Warm and thoughtful without going overboard.', 'Cálida y detallista, sin exagerar.'],
+    home: ['Made for new homeowners, with local San Antonio treats.', 'Pensada para quienes estrenan casa, con golosinas locales de San Antonio.'],
+    birthday: ['We can tune the treats and colors to the birthday person.', 'Podemos ajustar los dulces y colores a la persona que cumple años.'],
+    office: ['Easy to share with a team or set on a client\'s front desk.', 'Fácil de compartir con un equipo o de dejar en la recepción de un cliente.'],
+    other: ['We can tune the items to fit them.', 'Podemos ajustar los productos a esa persona.']
+  };
+
+  var S = {};          // what the visitor has told us
+  var waiting = null;  // function that handles the next typed answer
+  var started = false;
+  function reset() { S = {}; waiting = null; }
+
+  // ---------- drawing ----------
+  function rich(node, text) { // **bold** only; everything else stays plain text
+    text.split('**').forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2) { var b = document.createElement('strong'); b.textContent = part; node.appendChild(b); }
+      else node.appendChild(document.createTextNode(part));
+    });
+  }
+  function scroll() { log.scrollTop = log.scrollHeight; }
+  function clearChips() { Array.prototype.forEach.call(log.querySelectorAll('.ce-hchips'), function (c) { c.remove(); }); }
+  var queue = Promise.resolve();
+  function bot(text, chips) {
+    queue = queue.then(function () {
+      return new Promise(function (done) {
+        var t = document.createElement('div'); t.className = 'ce-htyping'; t.textContent = '…'; log.appendChild(t); scroll();
+        setTimeout(function () {
+          t.remove();
+          var m = document.createElement('div'); m.className = 'ce-hmsg bot'; rich(m, text); log.appendChild(m);
+          if (chips && chips.length) {
+            var row = document.createElement('div'); row.className = 'ce-hchips';
+            chips.forEach(function (c) {
+              var b = document.createElement('button'); b.type = 'button'; b.className = 'ce-hchip' + (c.main ? ' main' : ''); b.textContent = c.label;
+              b.addEventListener('click', function () { clearChips(); if (!c.silent) me(c.label); c.go(); });
+              row.appendChild(b);
+            });
+            log.appendChild(row);
+          }
+          scroll(); done();
+        }, Math.min(300 + text.length * 6, 900));
+      });
+    });
+  }
+  function me(text) { var m = document.createElement('div'); m.className = 'ce-hmsg me'; m.textContent = text; log.appendChild(m); scroll(); }
+  function ask(text, handler, chips) { waiting = handler; bot(text, chips); setTimeout(function () { input.focus(); }, 50); }
+  function c(label, go, main) { return { label: label, go: go, main: main }; }
+  function money(n) { return '$' + n; }
+  function bname(k) { return BASKETS[k][lang]; }
+
+  // ---------- conversation ----------
+  function home(first) {
+    reset();
+    bot(first ? L('Hi, welcome to Casa Eme! I can help you pick the right basket, plan a custom one, or answer a question. What can I do for you?',
+                  '¡Hola, bienvenido a Casa Eme! Te puedo ayudar a elegir la canasta ideal, armar una personalizada o responder una pregunta. ¿En qué te ayudo?')
+              : L('What else can I help with?', '¿En qué más te puedo ayudar?'), [
+      c(L('Help me choose a basket', 'Ayúdame a elegir una canasta'), pickStart, true),
+      c(L('I have an idea for a custom basket', 'Tengo una idea para una canasta personalizada'), customStart),
+      c(L('Gifts for a group (5 or more)', 'Regalos para un grupo (5 o más)'), groupStart),
+      c(L('I have a question', 'Tengo una pregunta'), faqMenu)
+    ]);
+  }
+
+  function pickStart() {
+    bot(L('Happy to help! Who is the gift for, or what\'s the occasion?', '¡Con gusto! ¿Para quién es el regalo o cuál es la ocasión?'),
+      OCC.map(function (o) { return c(L(o[1], o[2]), function () { S.occ = o[0]; S.occLabel = o[1]; pickBudget(); }); }));
+  }
+  function pickBudget() {
+    bot(L('About how much would you like to spend per basket?', '¿Más o menos cuánto te gustaría gastar por canasta?'),
+      BUDGET.map(function (b) { return c(L(b[1], b[2]), function () { S.budget = b[0]; S.budgetLabel = b[1]; recommend(); }); }));
+  }
+  function choose() {
+    var b = S.budget, o = S.occ;
+    if (b === 'lt60') return 'petite';
+    if (b === '60') return 'classic';
+    if (b === '90') return (o === 'home' || o === 'office' || o === 'thanks') ? 'housewarming' : 'classic';
+    if (b === '120') return 'grand';
+    return { holiday: 'classic', teacher: 'petite', thanks: 'classic', home: 'housewarming', birthday: 'classic', office: 'grand', other: 'classic' }[o] || 'classic';
+  }
+  function recommend() {
+    var k = choose(), p = BASKETS[k], r = REASON[S.occ] || REASON.other;
+    S.pick = k;
+    var up = (S.budget === '90' && k === 'classic') ? L(' With your budget we can fill it out a little more, too.', ' Con tu presupuesto también la podemos llenar un poco más.') : '';
+    bot(L('I\'d go with the **' + p.en + '** basket (from ' + money(p.price) + '): ' + p.d_en + '. ' + r[0] + up,
+          'Te recomiendo la canasta **' + p.es + '** (desde ' + money(p.price) + '): ' + p.d_es + '. ' + r[1] + up), [
+      c(L('Add it to my cart', 'Agregarla a mi carrito'), function () { added(k); }, true),
+      c(L('Personalize it for them', 'Personalizarla'), customStart),
+      c(L('Show me all 4 baskets', 'Ver las 4 canastas'), showAll),
+      c(L('Start over', 'Empezar de nuevo'), function () { home(false); })
+    ]);
+  }
+  function showAll() {
+    var lines = Object.keys(BASKETS).map(function (k) { var p = BASKETS[k]; return '• **' + p[lang] + '** (' + L('from', 'desde') + ' ' + money(p.price) + '): ' + p[lang === 'es' ? 'd_es' : 'd_en']; });
+    bot(L('Here are all four:\n', 'Estas son las cuatro:\n') + lines.join('\n'),
+      Object.keys(BASKETS).map(function (k) { return c(L('Add ', 'Agregar ') + bname(k), function () { added(k); }); })
+        .concat([c(L('Something custom instead', 'Mejor algo personalizado'), customStart)]));
+  }
+  function added(k) {
+    if (window.CasaEmeCart) window.CasaEmeCart.add(k, 1);
+    bot(L('Done! The **' + bname(k) + '** basket is in your cart. You can change the quantity in the cart, and there is room on the order form for allergies and a card message.',
+          '¡Listo! La canasta **' + bname(k) + '** ya está en tu carrito. Puedes cambiar la cantidad en el carrito, y en el formulario hay espacio para alergias y el mensaje de la tarjeta.'), [
+      c(L('Go to the order form', 'Ir al formulario'), function () { closePanel(); location.hash = '#order'; }, true),
+      c(L('View my cart', 'Ver mi carrito'), function () { closePanel(); if (window.CasaEmeCart) window.CasaEmeCart.open(); }),
+      c(L('Add another basket', 'Agregar otra canasta'), showAll),
+      c(L('Ask a question', 'Hacer una pregunta'), faqMenu)
+    ]);
+  }
+
+  // ---------- custom ideas and group orders (sent to the inbox) ----------
+  function customStart() {
+    S.kind = 'Custom basket idea';
+    if (S.occLabel) {
+      ask(L('Love it. Tell me a little about them: what do they like? Favorite snacks, drinks, colors, hobbies, a team they cheer for... any idea helps.',
+            '¡Me encanta! Cuéntame un poco de esa persona: ¿qué le gusta? Botanas, bebidas, colores, pasatiempos, su equipo favorito... cualquier idea ayuda.'), function (v) { S.ideas = v; afterIdeas(); });
+    } else {
+      ask(L('Love it. Who is the basket for, and what\'s the occasion?', '¡Me encanta! ¿Para quién es la canasta y cuál es la ocasión?'), function (v) {
+        S.who = v;
+        ask(L('What do they like? Favorite snacks, drinks, colors, hobbies... any idea helps.', '¿Qué le gusta? Botanas, bebidas, colores, pasatiempos... cualquier idea ayuda.'), function (v2) { S.ideas = v2; afterIdeas(); });
+      });
+    }
+  }
+  function groupStart() {
+    S.kind = 'Group order (5+)';
+    ask(L('Wonderful, we love group orders, and we offer bundle pricing for 5 or more. How many gifts do you need, and who are they for (teachers, staff, clients...)?',
+          '¡Qué bien! Nos encantan los pedidos de grupo y tenemos precios de paquete para 5 o más. ¿Cuántos regalos necesitas y para quién son (maestros, personal, clientes...)?'), function (v) {
+      S.who = v;
+      ask(L('Any theme or items in mind? For example company colors, a name tag on each basket, or favorite treats.',
+            '¿Tienes algún tema o productos en mente? Por ejemplo, colores de la empresa, una etiqueta con nombre en cada canasta o dulces favoritos.'), function (v2) { S.ideas = v2; afterIdeas(); },
+        [c(L('No, surprise me', 'No, sorpréndanme'), function () { S.ideas = 'Open to suggestions'; afterIdeas(); })]);
+    });
+  }
+  function afterIdeas() {
+    if (!S.budget) {
+      bot(L('About how much per basket?', '¿Más o menos cuánto por canasta?'),
+        BUDGET.map(function (b) { return c(L(b[1], b[2]), function () { S.budget = b[0]; S.budgetLabel = b[1]; askDate(); }); }));
+    } else askDate();
+  }
+  function askDate() {
+    ask(L('When do you need it? (We ask for at least 3 days\' notice. Holiday orders close December 15.)',
+          '¿Para cuándo la necesitas? (Pedimos al menos 3 días de anticipación. Los pedidos navideños cierran el 15 de diciembre.)'), function (v) { S.when = v; askAllergy(); },
+      [c(L('Not sure yet', 'Aún no sé'), function () { S.when = 'Not sure yet'; askAllergy(); })]);
+  }
+  function askAllergy() {
+    ask(L('Any food allergies we should know about?', '¿Alguna alergia alimentaria que debamos saber?'), function (v) { S.allergies = v; askName(); },
+      [c(L('No allergies', 'Sin alergias'), function () { S.allergies = 'None'; askName(); })]);
+  }
+  function askName() {
+    ask(L('Almost done! What\'s your name?', '¡Ya casi! ¿Cómo te llamas?'), function (v) { S.name = v; askContact(); });
+  }
+  function askContact() {
+    ask(L('And the best phone number or email to reach you? We\'ll send ideas and a price within a day.',
+          '¿Y el mejor teléfono o correo para contactarte? Te enviamos ideas y un precio en un día.'), function onContact(v) {
+      var digits = v.replace(/\D/g, '');
+      if (v.indexOf('@') < 1 && digits.length < 7) {
+        ask(L('Hmm, that doesn\'t look like a phone number or email. Could you try again?', 'Mmm, eso no parece un teléfono o correo. ¿Lo intentas de nuevo?'), onContact);
+        return;
+      }
+      S.contact = v; review();
+    });
+  }
+  function review() {
+    var lines = [];
+    if (S.who) lines.push(L('For: ', 'Para: ') + S.who);
+    else if (S.occLabel) lines.push(L('Occasion: ', 'Ocasión: ') + L(S.occLabel, (OCC.filter(function (o) { return o[0] === S.occ; })[0] || [0, 0, S.occLabel])[2]));
+    if (S.ideas) lines.push(L('Ideas: ', 'Ideas: ') + S.ideas);
+    if (S.question) lines.push(L('Question: ', 'Pregunta: ') + S.question);
+    if (S.budgetLabel) lines.push(L('Budget: ', 'Presupuesto: ') + S.budgetLabel);
+    if (S.when) lines.push(L('Needed: ', 'Fecha: ') + S.when);
+    if (S.allergies) lines.push(L('Allergies: ', 'Alergias: ') + S.allergies);
+    lines.push(L('Name: ', 'Nombre: ') + S.name);
+    lines.push(L('Contact: ', 'Contacto: ') + S.contact);
+    bot(L('Here\'s what I\'ll send to the Casa Eme team:\n', 'Esto es lo que enviaré al equipo de Casa Eme:\n') + lines.join('\n'), [
+      c(L('Send it', 'Enviar'), send, true),
+      c(L('Start over', 'Empezar de nuevo'), function () { home(false); })
+    ]);
+  }
+  function payload() {
+    var cart = {}; try { cart = JSON.parse(localStorage.getItem('casaEmeCart') || '{}'); } catch (e) {}
+    var inCart = Object.keys(cart).map(function (k) { return cart[k] + ' x ' + (BASKETS[k] ? BASKETS[k].en : k); }).join(', ');
+    return {
+      _subject: 'Website helper: ' + (S.kind || 'Question') + ' from ' + (S.name || 'a visitor'),
+      _template: 'table', _captcha: 'false',
+      type: S.kind || 'Question', name: S.name || '', contact: S.contact || '',
+      occasion: S.occLabel || '', who_its_for: S.who || '', ideas_or_question: S.ideas || S.question || '',
+      budget: S.budgetLabel || '', needed_by: S.when || '', allergies: S.allergies || '',
+      suggested_basket: S.pick ? BASKETS[S.pick].en : '', cart_at_the_time: inCart || 'Empty',
+      language: lang === 'es' ? 'Español' : 'English', page: location.href
+    };
+  }
+  function send() {
+    var data = payload();
+    bot(L('Sending...', 'Enviando...'));
+    fetch(INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed'); }); })
+      .then(function () {
+        bot(L('Got it, thank you ' + data.name + '! The Casa Eme team will reach out within a day. ¡Gracias!',
+              '¡Listo, gracias ' + data.name + '! El equipo de Casa Eme te contactará en un día. ¡Gracias!'), [
+          c(L('Browse the menu', 'Ver el menú'), function () { closePanel(); location.hash = '#menu'; }),
+          c(L('Something else', 'Algo más'), function () { home(false); })
+        ]);
+      })
+      .catch(function () {
+        var body = Object.keys(data).filter(function (k) { return k[0] !== '_' && data[k]; }).map(function (k) { return k.replace(/_/g, ' ') + ': ' + data[k]; }).join('\n');
+        var href = 'mailto:casaemeliving@gmail.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+        bot(L('Sorry, that didn\'t go through. Tap below to send it by email instead, and we\'ll get right back to you.',
+              'Perdón, no se pudo enviar. Toca abajo para mandarlo por correo y te respondemos pronto.'), [
+          c(L('Send by email', 'Enviar por correo'), function () { location.href = href; }, true),
+          c(L('Try again', 'Intentar de nuevo'), send)
+        ]);
+      });
+  }
+
+  // ---------- questions ----------
+  var FAQ = {
+    price: function () { return L('Our four baskets start at: **Petite $45**, **Classic $70**, **Housewarming $95** and **Grand $120**. Custom baskets are priced to your budget, and we have bundle pricing for 5 or more.',
+                                  'Nuestras cuatro canastas empiezan en: **Petite $45**, **Clásica $70**, **Casa nueva $95** y **Grande $120**. Las personalizadas se ajustan a tu presupuesto, y tenemos precios de paquete para 5 o más.'); },
+    delivery: function () { return L('You can **pick up in San Antonio at no charge**, or choose **local delivery**. Delivery rates depend on distance, and we\'ll confirm yours with your order.',
+                                     'Puedes **recoger en San Antonio sin costo** o elegir **entrega local**. La tarifa de entrega depende de la distancia y te la confirmamos con tu pedido.'); },
+    notice: function () { return L('Every basket is made to order, so we ask for **at least 3 days\' notice**. Need it sooner? Leave us your info and we\'ll check if we can make it work.',
+                                   'Cada canasta se hace sobre pedido, así que pedimos **al menos 3 días de anticipación**. ¿La necesitas antes? Déjanos tus datos y vemos si es posible.'); },
+    pay: function () { return L('After we confirm your order, you can pay by **Cash App, Venmo or Square**.', 'Después de confirmar tu pedido, puedes pagar por **Cash App, Venmo o Square**.'); },
+    allergy: function () { return L('Tell us about any allergies and we\'ll gladly adjust your basket. Packaged items keep their original ingredient labels. We can\'t promise any basket is completely allergen-free, since some items are made in facilities that handle common allergens.',
+                                    'Avísanos de cualquier alergia y con gusto ajustamos tu canasta. Los productos empacados conservan su etiqueta original de ingredientes. No podemos garantizar que una canasta esté completamente libre de alérgenos, porque algunos productos se elaboran donde se manejan alérgenos comunes.'); },
+    holiday: function () { return L('Holiday orders close **December 15**. We can dress any basket in holiday ribbon and greenery, and we offer bundle pricing for teachers, staff and clients.',
+                                    'Los pedidos navideños cierran el **15 de diciembre**. Podemos decorar cualquier canasta con listón navideño y ramitas de pino, y tenemos precios de paquete para maestros, personal y clientes.'); },
+    custom: function () { return L('Yes! We build custom baskets around the person: birthdays, new babies, get-well, thank-yous and more. Tell me about them and I\'ll pass it along.',
+                                   '¡Sí! Armamos canastas personalizadas pensando en la persona: cumpleaños, bebés, pronta recuperación, agradecimientos y más. Cuéntame de esa persona y se lo paso al equipo.'); }
+  };
+  var KEYS = [
+    ['holiday', /christmas|holiday|navidad|navide|diciembre|december|deadline|xmas/i],
+    ['price', /price|cost|how much|cu[aá]nto|precio|cuesta|\$/i],
+    ['delivery', /deliver|pick ?up|ship|entrega|recoger|env[ií]o|domicilio/i],
+    ['notice', /how soon|notice|rush|tomorrow|today|asap|same day|ma[ñn]ana|hoy|anticipaci|urgent/i],
+    ['pay', /pay|cash ?app|venmo|square|card|pago|pagar|tarjeta/i],
+    ['allergy', /allerg|alerg|gluten|nut|peanut|nuez|cacahuate|dairy|l[aá]cteo|vegan|diet/i],
+    ['custom', /custom|personaliz|special|especial/i]
+  ];
+  function faqChips() {
+    return [
+      c(L('Help me choose', 'Ayúdame a elegir'), pickStart, true),
+      c(L('Another question', 'Otra pregunta'), faqMenu),
+      c(L('Talk to the team', 'Hablar con el equipo'), askQuestion)
+    ];
+  }
+  function answer(key) {
+    var chips = key === 'custom' ? [c(L('Plan a custom basket', 'Armar una personalizada'), customStart, true)].concat(faqChips().slice(1))
+              : key === 'notice' ? [c(L('Leave my info', 'Dejar mis datos'), customStart, true)].concat(faqChips().slice(1)) : faqChips();
+    bot(FAQ[key](), chips);
+  }
+  function faqMenu() {
+    ask(L('Sure! Pick a topic, or type your question below.', '¡Claro! Elige un tema o escribe tu pregunta abajo.'), freeText, [
+      c(L('Prices', 'Precios'), function () { answer('price'); }),
+      c(L('Pickup & delivery', 'Recoger y entrega'), function () { answer('delivery'); }),
+      c(L('How far ahead to order', 'Con cuánta anticipación'), function () { answer('notice'); }),
+      c(L('Payment', 'Pago'), function () { answer('pay'); }),
+      c(L('Allergies', 'Alergias'), function () { answer('allergy'); }),
+      c(L('Holiday orders', 'Pedidos navideños'), function () { answer('holiday'); })
+    ]);
+  }
+  function askQuestion() {
+    S.kind = 'Question';
+    ask(L('Of course. What would you like to ask? I\'ll pass it to the team.', 'Claro. ¿Qué te gustaría preguntar? Se lo paso al equipo.'), function (v) { S.question = v; askName(); });
+  }
+  function freeText(v) {
+    for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(v)) { answer(KEYS[i][0]); return; }
+    if (/^\s*(hi|hello|hey|hola|buenas|buenos)\b/i.test(v)) { home(true); return; }
+    if (/teacher|maestr/i.test(v)) { S.occ = 'teacher'; S.occLabel = 'A teacher'; pickBudget(); return; }
+    if (/group|office|staff|client|company|team|grupo|oficina|empresa|clientes|personal/i.test(v)) { groupStart(); return; }
+    S.kind = 'Question'; S.question = v;
+    bot(L('Good question! I\'ll pass it to the Casa Eme team so they can answer it personally.', '¡Buena pregunta! Se la paso al equipo de Casa Eme para que te responda personalmente.'));
+    askName();
+  }
+
+  // ---------- typing ----------
+  $('ceHelpForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value.trim(); if (!v) return;
+    input.value = ''; clearChips(); me(v);
+    var h = waiting; waiting = null;
+    (h || freeText)(v);
+  });
+
+  // ---------- open / close ----------
+  function texts() {
+    $('ceHelpBtnLabel').textContent = L('Need help choosing?', '¿Te ayudo a elegir?');
+    $('ceHelpTitle').textContent = L('Casa Eme helper', 'Asistente de Casa Eme');
+    $('ceHelpSub').textContent = L('Here to help you find the right gift', 'Para ayudarte a encontrar el regalo ideal');
+    $('ceHelpNudgeText').textContent = L('Not sure which basket to get? I can help you choose.', '¿No sabes qué canasta elegir? Te ayudo.');
+    input.placeholder = L('Type a message...', 'Escribe un mensaje...');
+    $('ceHelpSend').textContent = L('Send', 'Enviar');
+  }
+  function openPanel(flow) {
+    hideNudge(true);
+    panel.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    if (flow === 'custom') {
+      started = true; clearChips(); reset();
+      bot(L('Let\'s build something just for them.', 'Armemos algo especial para esa persona.')); customStart();
+    } else if (!started) { started = true; home(true); }
+    setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
+  }
+  function closePanel() { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus({ preventScroll: true }); }
+  btn.addEventListener('click', function () { panel.hidden ? openPanel() : closePanel(); });
+  window.CasaEmeHelper = { open: openPanel };
+  $('ceHelpClose').addEventListener('click', closePanel);
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+
+  // a small nudge after 25 seconds, once per visit
+  var nudge = $('ceHelpNudge');
+  function hideNudge(forever) { nudge.hidden = true; if (forever) try { sessionStorage.setItem('casaEmeNudged', '1'); } catch (e) {} }
+  nudge.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') { hideNudge(true); e.stopPropagation(); } else openPanel(); });
+  var seen = false; try { seen = sessionStorage.getItem('casaEmeNudged') === '1'; } catch (e) {}
+  if (!seen) setTimeout(function () { if (panel.hidden && !document.documentElement.classList.contains('intro-on')) { nudge.hidden = false; try { sessionStorage.setItem('casaEmeNudged', '1'); } catch (e) {} } }, 25000);
+
+  // any button or link with data-helper opens the helper (data-helper="custom" starts the custom-basket questions)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-helper]');
+    if (!a) return;
+    e.preventDefault(); openPanel(a.getAttribute('data-helper'));
+  });
+
+  document.addEventListener('ce-lang', function (e) {
+    lang = e.detail === 'es' ? 'es' : 'en'; texts();
+    if (started && !log.querySelector('.ce-hmsg.me')) { log.innerHTML = ''; home(true); }
+  });
+  texts();
 })();
 </script>
 </body>
