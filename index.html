@@ -877,11 +877,11 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
     ask(L('Almost done! What\'s your name?', '¡Ya casi! ¿Cómo te llamas?'), function (v) { S.name = v; askContact(); });
   }
   function askContact() {
-    ask(L('And the best phone number or email to reach you? We\'ll send ideas and a price within a day.',
-          '¿Y el mejor teléfono o correo para contactarte? Te enviamos ideas y un precio en un día.'), function onContact(v) {
-      var digits = v.replace(/\D/g, '');
-      if (v.indexOf('@') < 1 && digits.length < 7) {
-        ask(L('Hmm, that doesn\'t look like a phone number or email. Could you try again?', 'Mmm, eso no parece un teléfono o correo. ¿Lo intentas de nuevo?'), onContact);
+    ask(L('And the best email to reach you? We\'ll send ideas and a price within a day.',
+          '¿Y cuál es tu correo electrónico? Te enviamos ideas y un precio en un día.'), function onContact(v) {
+      v = v.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+        ask(L('Hmm, that doesn\'t look like an email address. Could you try again? (For example: name@gmail.com)', 'Mmm, eso no parece un correo electrónico. ¿Lo intentas de nuevo? (Por ejemplo: nombre@gmail.com)'), onContact);
         return;
       }
       S.contact = v; review();
@@ -897,7 +897,7 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
     if (S.when) lines.push(L('Needed: ', 'Fecha: ') + S.when);
     if (S.allergies) lines.push(L('Allergies: ', 'Alergias: ') + S.allergies);
     lines.push(L('Name: ', 'Nombre: ') + S.name);
-    lines.push(L('Contact: ', 'Contacto: ') + S.contact);
+    lines.push(L('Email: ', 'Correo: ') + S.contact);
     bot(L('Here\'s what I\'ll send to the Casa Eme team:\n', 'Esto es lo que enviaré al equipo de Casa Eme:\n') + lines.join('\n'), [
       c(L('Send it', 'Enviar'), send, true),
       c(L('Start over', 'Empezar de nuevo'), function () { home(false); })
@@ -909,7 +909,7 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
     return {
       _subject: 'Website helper: ' + (S.kind || 'Question') + ' from ' + (S.name || 'a visitor'),
       _template: 'table', _captcha: 'false',
-      type: S.kind || 'Question', name: S.name || '', contact: S.contact || '',
+      type: S.kind || 'Question', name: S.name || '', email: S.contact || '', _replyto: S.contact || '',
       occasion: S.occLabel || '', who_its_for: S.who || '', ideas_or_question: S.ideas || S.question || '',
       budget: S.budgetLabel || '', needed_by: S.when || '', allergies: S.allergies || '',
       suggested_basket: S.pick ? BASKETS[S.pick].en : '', cart_at_the_time: inCart || 'Empty',
