@@ -128,6 +128,15 @@ html.intro-on .ce-cartbtn{display:none}
 .ce-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .ce-gallery figure{margin:0;border-radius:8px;overflow:hidden;border:2px solid #a8823a;background:#efe6d6;box-shadow:0 6px 18px rgba(59,43,30,.12)}
 .ce-gallery img{display:block;width:100%;height:auto}
+.ce-byo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.ce-byo-card{background:rgba(247,242,233,.06);border:1px solid #a8823a;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.ce-byo-card h3{margin:0;font-family:Lora,Georgia,serif;font-weight:700;font-size:24px;line-height:30px}
+.ce-byo-card p{margin:0;font-size:15px;line-height:23px}
+.ce-byo-num{width:34px;height:34px;border-radius:50%;border:1px solid #c9a55a;color:#c9a55a;display:flex;align-items:center;justify-content:center;font-family:Lora,Georgia,serif;font-weight:700}
+.ce-byo-card .ce-byo-price{color:#c9a55a;font-weight:600}
+.ce-byo-card a{margin-top:auto;align-self:flex-start;background:#f7f2e9;color:#3b2b1e;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:8px}
+.ce-custombox{display:flex;flex-direction:column;gap:12px;border:1px solid #a8823a;border-radius:6px;padding:14px;background:rgba(247,242,233,.6)}
+.ce-custombox[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -365,13 +374,29 @@ html.intro-on .ce-cartbtn{display:none}
   </section>
 
   <section id="custom" style="background: #3b2b1e; color: #f7f2e9; padding: 64px 24px">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px">
         <p style="margin: 0; font-family: Lora, Georgia, serif; font-style: italic; font-size: 22px; color: #c9a55a">con cariño</p>
-        <h2 style="margin: 0; font-family: Lora, Georgia, serif; font-weight: 700; font-size: 34px; line-height: 40px">Need something just for them?</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 24px">Birthdays, new babies, get-well, a thank-you for a neighbor. Tell us who it's for and your budget, and we'll build it around them.</p>
+        <h2 style="margin: 0; font-family: Lora, Georgia, serif; font-weight: 700; font-size: 34px; line-height: 40px">Build your own basket</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 24px">Their favorite snacks, a bottle you picked out, or just one special item. Tell us what you want inside and we'll wrap it into a beautiful basket.</p>
       </div>
-      <a href="#order" data-helper="custom" style="background: #f7f2e9; color: #3b2b1e; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: 8px">Ask for a custom basket</a>
+      <div class="ce-byo">
+        <div class="ce-byo-card">
+          <p class="ce-byo-num">1</p>
+          <h3>You pick, we shop</h3>
+          <p>Send us your list: favorite snacks, drinks, a candle, a team mug, anything they love. We'll shop for it, arrange it and wrap it by hand.</p>
+          <p class="ce-byo-price">Price: the items plus the basket and wrapping.</p>
+          <a href="#order" data-custom="We shop for the items">Build mine</a>
+        </div>
+        <div class="ce-byo-card">
+          <p class="ce-byo-num">2</p>
+          <h3>Bring your own items</h3>
+          <p>Already have the gift? A bottle, a book, homemade treats or one special item. Drop it off and we'll build a basket around it.</p>
+          <p class="ce-byo-price">Price: just the basket, filler and wrapping.</p>
+          <a href="#order" data-custom="I'll bring my own items">Wrap my items</a>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #e0d3bc">Even one item is enough. We'll send you the price before we start, and nothing is made until you say yes. <a href="#order" data-helper="byo" style="color: #f7f2e9; font-weight: 600">Or ask our helper</a></p>
     </div>
   </section>
 
@@ -379,7 +404,7 @@ html.intro-on .ce-cartbtn{display:none}
     <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
       <h2 style="margin: 0; font-family: Lora, Georgia, serif; font-weight: 700; font-size: 34px; line-height: 40px">How to order</h2>
       <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 24px">
-        <li><strong>Add baskets to your cart</strong> from the menu, or describe a custom one in the form.</li>
+        <li><strong>Add baskets to your cart</strong> from the menu, or build your own in the form.</li>
         <li><strong>Send the form</strong> with your date and card message. We'll confirm within a day.</li>
         <li><strong>Pay by Cash App, Venmo or Square,</strong> then pick up in San Antonio at no charge, or choose local delivery. Delivery rates vary by distance.</li>
       </ol>
@@ -402,6 +427,29 @@ html.intro-on .ce-cartbtn{display:none}
       <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">
         <span>Your order</span>
         <div id="orderSummary" class="ce-summary" aria-live="polite"></div>
+      </div>
+      <label class="ce-check"><input type="checkbox" name="build_your_own" id="byoCheck" value="Yes"> <span><strong>Build my own basket</strong> (we'll send you a price first)</span></label>
+      <div class="ce-custombox" id="byoBox" hidden>
+        <fieldset class="ce-fieldset" style="background: transparent">
+          <legend>Who provides the items?</legend>
+          <label class="ce-radio"><input type="radio" name="items_from" value="We shop for the items" checked> <span>Casa Eme shops for them</span></label>
+          <label class="ce-radio"><input type="radio" name="items_from" value="I'll bring my own items"> <span>I'll bring my own items</span></label>
+          <label class="ce-radio"><input type="radio" name="items_from" value="A mix of both"> <span>A mix of both</span></label>
+        </fieldset>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What would you like inside?
+          <textarea name="custom_items" id="byoItems" rows="3" placeholder="Example: Big Red, Takis, a Spurs mug and a vanilla candle" style="padding: 12px; border: 1px solid #b9a894; border-radius: 6px; background: #f7f2e9; font-weight: 400; resize: vertical"></textarea>
+          <span class="ce-hint">One item is fine. List brands or flavors if they matter.</span>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Budget
+          <select name="custom_budget" id="byoBudget" style="padding: 12px; border: 1px solid #b9a894; border-radius: 6px; background: #f7f2e9; font-weight: 400; min-height: 44px; box-sizing: border-box">
+            <option value="Not sure yet">Not sure yet</option>
+            <option value="Under $50">Under $50</option>
+            <option value="$50 - $75">$50 – $75</option>
+            <option value="$75 - $100">$75 – $100</option>
+            <option value="$100 - $150">$100 – $150</option>
+            <option value="$150+">$150 or more</option>
+          </select>
+        </label>
       </div>
       <input type="hidden" name="order_items" id="orderItems" value="">
       <input type="hidden" name="estimated_total" id="orderTotal" value="">
@@ -488,13 +536,13 @@ html.intro-on .ce-cartbtn{display:none}
           note: 'Prices shown are starting prices. Delivery, if chosen, is added separately.', go: 'Continue to order form',
           none: 'No baskets added yet.', add: 'Add baskets from the menu', orCustom: 'or describe a custom basket below.',
           less: 'One less', more: 'One more',
-          needItems: 'Please add a basket to your cart, or describe a custom basket in Special requests.',
+          needItems: 'Please add a basket to your cart, or check "Build my own basket" and tell us what you want inside.',
           needAddress: 'Please add the delivery address.', needDate: 'Please choose a date at least 3 days from today.' },
     es: { empty: 'Tu carrito está vacío.', browse: 'Ver el menú', each: 'c/u', remove: 'Quitar', total: 'Total estimado',
           note: 'Los precios mostrados son precios iniciales. La entrega, si la eliges, se agrega por separado.', go: 'Continuar al formulario',
           none: 'Aún no has agregado canastas.', add: 'Agrega canastas desde el menú', orCustom: 'o describe una canasta personalizada abajo.',
           less: 'Uno menos', more: 'Uno más',
-          needItems: 'Agrega una canasta a tu carrito o describe una canasta personalizada en Peticiones especiales.',
+          needItems: 'Agrega una canasta a tu carrito, o marca "Arma tu propia canasta" y dinos qué quieres adentro.',
           needAddress: 'Por favor agrega la dirección de entrega.', needDate: 'Elige una fecha con al menos 3 días de anticipación.' }
   };
   var lang = 'en';
@@ -623,10 +671,32 @@ html.intro-on .ce-cartbtn{display:none}
     Array.prototype.forEach.call(document.querySelectorAll('input[name="fulfillment"]'), function (r) { r.addEventListener('change', syncDelivery); });
     syncDelivery();
 
+    // build-your-own basket
+    function syncByo() {
+      var on = $('byoCheck').checked;
+      $('byoBox').hidden = !on; $('byoItems').required = on;
+    }
+    $('byoCheck').addEventListener('change', syncByo); syncByo();
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-custom]');
+      if (!a) return;
+      e.preventDefault();
+      $('byoCheck').checked = true; syncByo();
+      var v = a.getAttribute('data-custom');
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="items_from"]'), function (r) { r.checked = r.value === v; });
+      $('byoBox').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setTimeout(function () { $('byoItems').focus({ preventScroll: true }); }, 500);
+    });
+
     // check before sending
     $('orderForm').addEventListener('submit', function (e) {
       var err = $('orderError'), msg = '';
-      if (!count() && !$('specialRequests').value.trim()) msg = t('needItems');
+      if ($('byoCheck').checked) {
+        var extra = 'Build-your-own basket (price to be quoted)';
+        $('orderItems').value = $('orderItems').value ? $('orderItems').value + ' + ' + extra : extra;
+        if (!count()) $('orderTotal').value = 'To be quoted';
+      }
+      if (!count() && !$('byoCheck').checked && !$('specialRequests').value.trim()) msg = t('needItems');
       else if (d.value && d.value < iso) msg = t('needDate');
       if (msg) { e.preventDefault(); err.textContent = msg; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
       else err.hidden = true;
@@ -638,7 +708,7 @@ html.intro-on .ce-cartbtn{display:none}
 </script>
 <script>
 (function () {
-  var ES = {"THIS SEASON": "ESTA TEMPORADA", "Holiday baskets": "Canastas navideñas", "A few of this season's baskets, each one wrapped by hand. Want one like these? Tell us what you have in mind.": "Algunas de las canastas de esta temporada, cada una envuelta a mano. ¿Quieres una así? Cuéntanos qué tienes en mente.", "Ask about a holiday basket": "Pregunta por una canasta navideña", "MEET THE FOUNDER": "CONOCE A LA FUNDADORA", "Monica, the heart behind Casa Eme": "Monica, el corazón de Casa Eme", "Before Casa Eme, Monica spent 20 years in dentistry after earning her degree from the Universidad Autónoma de San Luis Potosí (UASLP) in 2003. Along the way she built lasting relationships and earned the trust of every patient she served, and many of them came to see her as family.": "Antes de Casa Eme, Monica dedicó 20 años a la odontología, después de graduarse de la Universidad Autónoma de San Luis Potosí (UASLP) en 2003. En ese camino formó relaciones duraderas y se ganó la confianza de cada paciente que atendió; muchos llegaron a verla como parte de su familia.", "In 2021 she earned her Texas real estate license. She is a member of the San Antonio Board of REALTORS® and the Texas and National Associations of REALTORS®, and holds the GRI (Graduate Realtor Institute) and MVHC (Military and Veteran Housing Certification) designations. She guides buyers and sellers alike, in English and Spanish, with professionalism and peace of mind every step of the way.": "En 2021 obtuvo su licencia de bienes raíces en Texas. Es miembro de la Junta de REALTORS® de San Antonio y de las Asociaciones de REALTORS® de Texas y Nacional, y cuenta con las certificaciones GRI (Graduate Realtor Institute) y MVHC (Military and Veteran Housing Certification). Acompaña tanto a compradores como a vendedores, en inglés y en español, con profesionalismo y tranquilidad en cada paso.", "Casa Eme carries that same care into every basket: listening first, then wrapping each one by hand for the people and moments that matter, from the holidays to the day you get the keys.": "Casa Eme lleva ese mismo cuidado a cada canasta: primero escuchar, y luego envolver cada una a mano para las personas y los momentos que importan, desde las fiestas hasta el día en que recibes las llaves.", "Outside of work, Monica cherishes time with her family, cooking their favorite Mexican recipes and volunteering with organizations including the Ronald McDonald House. She and her family are members of River City Community Church, where they find community and strength in their faith.": "Fuera del trabajo, Monica disfruta el tiempo con su familia, cocinando sus recetas mexicanas favoritas y colaborando como voluntaria en organizaciones como la Casa Ronald McDonald. Ella y su familia son miembros de River City Community Church, donde encuentran comunidad y fortaleza en su fe.", "Languages: English · Spanish": "Idiomas: inglés · español", "Serving your real estate needs with purpose.": "Al servicio de sus necesidades de bienes raíces, con propósito.", "Real estate services provided through Reliance Residential Realty.": "Servicios de bienes raíces a través de Reliance Residential Realty.", "About": "Conócenos", "Play intro": "Ver intro", "SKIP": "SALTAR", "Menu": "Menú", "Custom baskets": "Canastas personalizadas", "How to order": "Cómo ordenar", "Order a basket": "Hacer pedido", "HAND-WRAPPED IN SAN ANTONIO": "ENVUELTAS A MANO EN SAN ANTONIO", "Make someone's day.": "Alegra el día de alguien.", "Gift baskets for the holidays, teachers, thank-yous and home closings. Every bow tied by hand, ready for pickup or local delivery.": "Canastas de regalo para las fiestas, maestros, agradecimientos y cierres de casa. Cada moño atado a mano, listas para recoger o con entrega local.", "See the menu": "Ver el menú", "Build a custom basket": "Arma una canasta personalizada", "Holiday orders close December 15.": "Los pedidos navideños cierran el 15 de diciembre.", "Holidays": "Fiestas", "Teachers": "Maestros", "Thank-you": "Agradecimiento", "Housewarming": "Casa nueva", "Birthdays": "Cumpleaños", "Office & clients": "Oficina y clientes", "The menu": "El menú", "Four baskets, made to order. Please give us 3 days' notice.": "Cuatro canastas, hechas sobre pedido. Por favor, ordena con 3 días de anticipación.", "Petite": "Petite", "A mug, cocoa, a candle and a sweet treat.": "Una taza, chocolate caliente, una vela y un dulce.", "from $45": "desde $45", "Classic": "Clásica", "Snacks, coffee or tea, a candle and a small decor piece.": "Botanas, café o té, una vela y un detalle decorativo.", "from $70": "desde $70", "A cutting board or tea towel, local San Antonio treats and a candle.": "Una tabla para picar o un trapo de cocina, golosinas locales de San Antonio y una vela.", "from $95": "desde $95", "Grand": "Grande", "The full spread for families and offices.": "El surtido completo para familias y oficinas.", "from $120": "desde $120", "Ordering 5 or more for teachers, staff or clients? Ask about bundle pricing.": "¿Vas a pedir 5 o más para maestros, personal o clientes? Pregunta por nuestros precios de paquete.", "Need something just for them?": "¿Buscas algo especial para esa persona?", "Birthdays, new babies, get-well, a thank-you for a neighbor. Tell us who it's for and your budget, and we'll build it around them.": "Cumpleaños, bebés recién nacidos, pronta recuperación, un agradecimiento para un vecino. Dinos para quién es y tu presupuesto, y la armamos pensando en esa persona.", "Ask for a custom basket": "Pide una canasta personalizada", "Pick a basket": "Elige una canasta", "from the menu, or ask for a custom one.": "del menú o pide una personalizada.", "Send the form": "Envía el formulario", "with your date and card message. We'll confirm within a day.": "con tu fecha y el mensaje para la tarjeta. Te confirmamos en un día.", "Pay by Cash App, Venmo or Square,": "Paga por Cash App, Venmo o Square,", "Please order at least 3 days ahead. Holiday orders close December 15.": "Por favor ordena con al menos 3 días de anticipación. Los pedidos navideños cierran el 15 de diciembre.", "Place an order": "Haz tu pedido", "Your name": "Tu nombre", "Email": "Correo electrónico", "Basket": "Canasta", "Custom": "Personalizada", "Pickup or delivery date": "Fecha para recoger o entregar", "Card message": "Mensaje para la tarjeta", "Send order": "Enviar pedido", "Hand-wrapped gift baskets · San Antonio, TX": "Canastas de regalo envueltas a mano · San Antonio, TX", "then pick up in San Antonio at no charge, or choose local delivery. Delivery rates vary by distance.": "y recoge en San Antonio sin costo, o elige entrega local. La tarifa de entrega varía según la distancia.", "Add to cart": "Agregar al carrito", "Cart": "Carrito", "Your cart": "Tu carrito", "FOOD ALLERGY NOTICE": "AVISO SOBRE ALERGIAS ALIMENTARIAS", "Our baskets may include foods that contain, or were made in facilities that handle, common allergens such as milk, eggs, wheat (gluten), soy, peanuts, tree nuts, sesame, fish and shellfish. Packaged items arrive sealed with their original ingredient labels. Please tell us about any allergies when you order, and we will gladly adjust your basket, but we cannot guarantee that any basket is completely allergen-free.": "Nuestras canastas pueden incluir alimentos que contienen, o que se elaboraron en instalaciones donde se manejan, alérgenos comunes como leche, huevo, trigo (gluten), soya, cacahuate, nueces, ajonjolí, pescado y mariscos. Los productos empacados llegan sellados con su etiqueta original de ingredientes. Por favor, avísanos de cualquier alergia al hacer tu pedido y con gusto ajustaremos tu canasta, pero no podemos garantizar que ninguna canasta esté completamente libre de alérgenos.", "Add baskets to your cart": "Agrega canastas a tu carrito", "from the menu, or describe a custom one in the form.": "desde el menú, o describe una personalizada en el formulario.", "Your order": "Tu pedido", "Pickup or delivery": "Recoger o entrega", "Pickup in San Antonio (no charge)": "Recoger en San Antonio (sin costo)", "Local delivery (rate based on distance)": "Entrega local (tarifa según la distancia)", "Delivery address": "Dirección de entrega", "Preferred date": "Fecha preferida", "Preferred time": "Hora preferida", "Choose at least 3 days ahead.": "Elige una fecha con al menos 3 días de anticipación.", "Choose a time": "Elige un horario", "Morning (9 AM – 12 PM)": "Mañana (9 a. m. – 12 p. m.)", "Midday (12 – 3 PM)": "Mediodía (12 – 3 p. m.)", "Afternoon (3 – 6 PM)": "Tarde (3 – 6 p. m.)", "Evening (6 – 8 PM)": "Noche (6 – 8 p. m.)", "Allergies or dietary needs": "Alergias o necesidades alimentarias", "Special requests or custom basket details": "Peticiones especiales o detalles de una canasta personalizada", "I have read the food allergy notice.": "He leído el aviso sobre alergias alimentarias.", "OUR STORY": "NUESTRA HISTORIA", "From Mexico to San Antonio, con cariño": "De México a San Antonio, con cariño", "Casa Eme is a Latina-owned business born from a simple passion: bringing happiness and joy to the people around us.": "Casa Eme es un negocio de propiedad latina que nace de una pasión sencilla: llevar felicidad y alegría a quienes nos rodean.", "Our roots stretch from Mexico all the way to San Antonio, and every basket carries that warmth. Each one is thoughtfully chosen, wrapped by hand and made to celebrate the people and moments that matter most.": "Nuestras raíces van desde México hasta San Antonio, y cada canasta lleva esa calidez. Cada una se elige con cuidado, se envuelve a mano y se hace para celebrar a las personas y los momentos que más importan."};
+  var ES = {"Build your own basket": "Arma tu propia canasta", "Their favorite snacks, a bottle you picked out, or just one special item. Tell us what you want inside and we'll wrap it into a beautiful basket.": "Sus botanas favoritas, una botella que tú escogiste o solo un artículo especial. Dinos qué quieres adentro y lo convertimos en una canasta hermosa.", "You pick, we shop": "Tú eliges, nosotros compramos", "Send us your list: favorite snacks, drinks, a candle, a team mug, anything they love. We'll shop for it, arrange it and wrap it by hand.": "Mándanos tu lista: botanas favoritas, bebidas, una vela, una taza de su equipo, lo que le encante. Nosotros lo compramos, lo acomodamos y lo envolvemos a mano.", "Price: the items plus the basket and wrapping.": "Precio: los artículos más la canasta y la envoltura.", "Build mine": "Armar la mía", "Bring your own items": "Trae tus propios artículos", "Already have the gift? A bottle, a book, homemade treats or one special item. Drop it off and we'll build a basket around it.": "¿Ya tienes el regalo? Una botella, un libro, dulces caseros o un artículo especial. Tráelo y armamos una canasta alrededor de él.", "Price: just the basket, filler and wrapping.": "Precio: solo la canasta, el relleno y la envoltura.", "Wrap my items": "Envolver mis artículos", "Even one item is enough. We'll send you the price before we start, and nothing is made until you say yes.": "Con un solo artículo es suficiente. Te enviamos el precio antes de empezar y no hacemos nada hasta que digas que sí.", "Or ask our helper": "O pregunta a nuestro asistente", "Build my own basket": "Arma tu propia canasta", "(we'll send you a price first)": "(primero te enviamos el precio)", "Who provides the items?": "¿Quién pone los artículos?", "Casa Eme shops for them": "Casa Eme los compra", "I'll bring my own items": "Yo traigo mis artículos", "A mix of both": "Un poco de los dos", "What would you like inside?": "¿Qué te gustaría adentro?", "One item is fine. List brands or flavors if they matter.": "Un solo artículo está bien. Menciona marcas o sabores si importan.", "Budget": "Presupuesto", "Not sure yet": "Aún no sé", "Under $50": "Menos de $50", "$150 or more": "$150 o más", "from the menu, or build your own in the form.": "del menú, o arma la tuya en el formulario.", "THIS SEASON": "ESTA TEMPORADA", "Holiday baskets": "Canastas navideñas", "A few of this season's baskets, each one wrapped by hand. Want one like these? Tell us what you have in mind.": "Algunas de las canastas de esta temporada, cada una envuelta a mano. ¿Quieres una así? Cuéntanos qué tienes en mente.", "Ask about a holiday basket": "Pregunta por una canasta navideña", "MEET THE FOUNDER": "CONOCE A LA FUNDADORA", "Monica, the heart behind Casa Eme": "Monica, el corazón de Casa Eme", "Before Casa Eme, Monica spent 20 years in dentistry after earning her degree from the Universidad Autónoma de San Luis Potosí (UASLP) in 2003. Along the way she built lasting relationships and earned the trust of every patient she served, and many of them came to see her as family.": "Antes de Casa Eme, Monica dedicó 20 años a la odontología, después de graduarse de la Universidad Autónoma de San Luis Potosí (UASLP) en 2003. En ese camino formó relaciones duraderas y se ganó la confianza de cada paciente que atendió; muchos llegaron a verla como parte de su familia.", "In 2021 she earned her Texas real estate license. She is a member of the San Antonio Board of REALTORS® and the Texas and National Associations of REALTORS®, and holds the GRI (Graduate Realtor Institute) and MVHC (Military and Veteran Housing Certification) designations. She guides buyers and sellers alike, in English and Spanish, with professionalism and peace of mind every step of the way.": "En 2021 obtuvo su licencia de bienes raíces en Texas. Es miembro de la Junta de REALTORS® de San Antonio y de las Asociaciones de REALTORS® de Texas y Nacional, y cuenta con las certificaciones GRI (Graduate Realtor Institute) y MVHC (Military and Veteran Housing Certification). Acompaña tanto a compradores como a vendedores, en inglés y en español, con profesionalismo y tranquilidad en cada paso.", "Casa Eme carries that same care into every basket: listening first, then wrapping each one by hand for the people and moments that matter, from the holidays to the day you get the keys.": "Casa Eme lleva ese mismo cuidado a cada canasta: primero escuchar, y luego envolver cada una a mano para las personas y los momentos que importan, desde las fiestas hasta el día en que recibes las llaves.", "Outside of work, Monica cherishes time with her family, cooking their favorite Mexican recipes and volunteering with organizations including the Ronald McDonald House. She and her family are members of River City Community Church, where they find community and strength in their faith.": "Fuera del trabajo, Monica disfruta el tiempo con su familia, cocinando sus recetas mexicanas favoritas y colaborando como voluntaria en organizaciones como la Casa Ronald McDonald. Ella y su familia son miembros de River City Community Church, donde encuentran comunidad y fortaleza en su fe.", "Languages: English · Spanish": "Idiomas: inglés · español", "Serving your real estate needs with purpose.": "Al servicio de sus necesidades de bienes raíces, con propósito.", "Real estate services provided through Reliance Residential Realty.": "Servicios de bienes raíces a través de Reliance Residential Realty.", "About": "Conócenos", "Play intro": "Ver intro", "SKIP": "SALTAR", "Menu": "Menú", "Custom baskets": "Canastas personalizadas", "How to order": "Cómo ordenar", "Order a basket": "Hacer pedido", "HAND-WRAPPED IN SAN ANTONIO": "ENVUELTAS A MANO EN SAN ANTONIO", "Make someone's day.": "Alegra el día de alguien.", "Gift baskets for the holidays, teachers, thank-yous and home closings. Every bow tied by hand, ready for pickup or local delivery.": "Canastas de regalo para las fiestas, maestros, agradecimientos y cierres de casa. Cada moño atado a mano, listas para recoger o con entrega local.", "See the menu": "Ver el menú", "Build a custom basket": "Arma una canasta personalizada", "Holiday orders close December 15.": "Los pedidos navideños cierran el 15 de diciembre.", "Holidays": "Fiestas", "Teachers": "Maestros", "Thank-you": "Agradecimiento", "Housewarming": "Casa nueva", "Birthdays": "Cumpleaños", "Office & clients": "Oficina y clientes", "The menu": "El menú", "Four baskets, made to order. Please give us 3 days' notice.": "Cuatro canastas, hechas sobre pedido. Por favor, ordena con 3 días de anticipación.", "Petite": "Petite", "A mug, cocoa, a candle and a sweet treat.": "Una taza, chocolate caliente, una vela y un dulce.", "from $45": "desde $45", "Classic": "Clásica", "Snacks, coffee or tea, a candle and a small decor piece.": "Botanas, café o té, una vela y un detalle decorativo.", "from $70": "desde $70", "A cutting board or tea towel, local San Antonio treats and a candle.": "Una tabla para picar o un trapo de cocina, golosinas locales de San Antonio y una vela.", "from $95": "desde $95", "Grand": "Grande", "The full spread for families and offices.": "El surtido completo para familias y oficinas.", "from $120": "desde $120", "Ordering 5 or more for teachers, staff or clients? Ask about bundle pricing.": "¿Vas a pedir 5 o más para maestros, personal o clientes? Pregunta por nuestros precios de paquete.", "Need something just for them?": "¿Buscas algo especial para esa persona?", "Birthdays, new babies, get-well, a thank-you for a neighbor. Tell us who it's for and your budget, and we'll build it around them.": "Cumpleaños, bebés recién nacidos, pronta recuperación, un agradecimiento para un vecino. Dinos para quién es y tu presupuesto, y la armamos pensando en esa persona.", "Ask for a custom basket": "Pide una canasta personalizada", "Pick a basket": "Elige una canasta", "from the menu, or ask for a custom one.": "del menú o pide una personalizada.", "Send the form": "Envía el formulario", "with your date and card message. We'll confirm within a day.": "con tu fecha y el mensaje para la tarjeta. Te confirmamos en un día.", "Pay by Cash App, Venmo or Square,": "Paga por Cash App, Venmo o Square,", "Please order at least 3 days ahead. Holiday orders close December 15.": "Por favor ordena con al menos 3 días de anticipación. Los pedidos navideños cierran el 15 de diciembre.", "Place an order": "Haz tu pedido", "Your name": "Tu nombre", "Email": "Correo electrónico", "Basket": "Canasta", "Custom": "Personalizada", "Pickup or delivery date": "Fecha para recoger o entregar", "Card message": "Mensaje para la tarjeta", "Send order": "Enviar pedido", "Hand-wrapped gift baskets · San Antonio, TX": "Canastas de regalo envueltas a mano · San Antonio, TX", "then pick up in San Antonio at no charge, or choose local delivery. Delivery rates vary by distance.": "y recoge en San Antonio sin costo, o elige entrega local. La tarifa de entrega varía según la distancia.", "Add to cart": "Agregar al carrito", "Cart": "Carrito", "Your cart": "Tu carrito", "FOOD ALLERGY NOTICE": "AVISO SOBRE ALERGIAS ALIMENTARIAS", "Our baskets may include foods that contain, or were made in facilities that handle, common allergens such as milk, eggs, wheat (gluten), soy, peanuts, tree nuts, sesame, fish and shellfish. Packaged items arrive sealed with their original ingredient labels. Please tell us about any allergies when you order, and we will gladly adjust your basket, but we cannot guarantee that any basket is completely allergen-free.": "Nuestras canastas pueden incluir alimentos que contienen, o que se elaboraron en instalaciones donde se manejan, alérgenos comunes como leche, huevo, trigo (gluten), soya, cacahuate, nueces, ajonjolí, pescado y mariscos. Los productos empacados llegan sellados con su etiqueta original de ingredientes. Por favor, avísanos de cualquier alergia al hacer tu pedido y con gusto ajustaremos tu canasta, pero no podemos garantizar que ninguna canasta esté completamente libre de alérgenos.", "Add baskets to your cart": "Agrega canastas a tu carrito", "from the menu, or describe a custom one in the form.": "desde el menú, o describe una personalizada en el formulario.", "Your order": "Tu pedido", "Pickup or delivery": "Recoger o entrega", "Pickup in San Antonio (no charge)": "Recoger en San Antonio (sin costo)", "Local delivery (rate based on distance)": "Entrega local (tarifa según la distancia)", "Delivery address": "Dirección de entrega", "Preferred date": "Fecha preferida", "Preferred time": "Hora preferida", "Choose at least 3 days ahead.": "Elige una fecha con al menos 3 días de anticipación.", "Choose a time": "Elige un horario", "Morning (9 AM – 12 PM)": "Mañana (9 a. m. – 12 p. m.)", "Midday (12 – 3 PM)": "Mediodía (12 – 3 p. m.)", "Afternoon (3 – 6 PM)": "Tarde (3 – 6 p. m.)", "Evening (6 – 8 PM)": "Noche (6 – 8 p. m.)", "Allergies or dietary needs": "Alergias o necesidades alimentarias", "Special requests or custom basket details": "Peticiones especiales o detalles de una canasta personalizada", "I have read the food allergy notice.": "He leído el aviso sobre alergias alimentarias.", "OUR STORY": "NUESTRA HISTORIA", "From Mexico to San Antonio, con cariño": "De México a San Antonio, con cariño", "Casa Eme is a Latina-owned business born from a simple passion: bringing happiness and joy to the people around us.": "Casa Eme es un negocio de propiedad latina que nace de una pasión sencilla: llevar felicidad y alegría a quienes nos rodean.", "Our roots stretch from Mexico all the way to San Antonio, and every basket carries that warmth. Each one is thoughtfully chosen, wrapped by hand and made to celebrate the people and moments that matter most.": "Nuestras raíces van desde México hasta San Antonio, y cada canasta lleva esa calidez. Cada una se elige con cuidado, se envuelve a mano y se hace para celebrar a las personas y los momentos que más importan."};
   var TITLE = {en: document.title, es: 'Casa Eme · Canastas de Regalo Envueltas a Mano en San Antonio'};
   var nodes = [];
   (function walk(el) {
@@ -797,6 +867,7 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
                   '¡Hola, bienvenido a Casa Eme! Te puedo ayudar a elegir la canasta ideal, armar una personalizada o responder una pregunta. ¿En qué te ayudo?')
               : L('What else can I help with?', '¿En qué más te puedo ayudar?'), [
       c(L('Help me choose a basket', 'Ayúdame a elegir una canasta'), pickStart, true),
+      c(L('Build my own basket', 'Armar mi propia canasta'), byoStart),
       c(L('I have an idea for a custom basket', 'Tengo una idea para una canasta personalizada'), customStart),
       c(L('Gifts for a group (5 or more)', 'Regalos para un grupo (5 o más)'), groupStart),
       c(L('I have a question', 'Tengo una pregunta'), faqMenu)
@@ -861,6 +932,24 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
       });
     }
   }
+  function byoStart() {
+    S.kind = 'Build-your-own basket';
+    bot(L('Love it! You can pick everything, or even just one item. Will you bring the items, or should we shop for them?',
+          '¡Me encanta! Puedes elegir todo, o incluso un solo artículo. ¿Tú traes los artículos o nosotros los compramos?'), [
+      c(L('Please shop for me', 'Cómprenlos ustedes'), function () { S.itemsFrom = 'We shop for the items'; byoItems(); }, true),
+      c(L('I\'ll bring my own items', 'Yo traigo mis artículos'), function () { S.itemsFrom = 'Customer brings own items'; byoItems(); }),
+      c(L('A mix of both', 'Un poco de los dos'), function () { S.itemsFrom = 'A mix of both'; byoItems(); })
+    ]);
+  }
+  function byoItems() {
+    ask(L('What would you like inside? List brands or flavors if they matter. One item is fine too.',
+          '¿Qué te gustaría adentro? Menciona marcas o sabores si importan. Un solo artículo también está bien.'), function (v) {
+      S.ideas = v;
+      bot(L('Perfect. We\'ll price it out and send you the total before we start. Nothing is made until you say yes.',
+            'Perfecto. Calculamos el precio y te enviamos el total antes de empezar. No hacemos nada hasta que digas que sí.'));
+      afterIdeas();
+    });
+  }
   function groupStart() {
     S.kind = 'Group order (5+)';
     ask(L('Wonderful, we love group orders, and we offer bundle pricing for 5 or more. How many gifts do you need, and who are they for (teachers, staff, clients...)?',
@@ -904,7 +993,8 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
     var lines = [];
     if (S.who) lines.push(L('For: ', 'Para: ') + S.who);
     else if (S.occLabel) lines.push(L('Occasion: ', 'Ocasión: ') + L(S.occLabel, (OCC.filter(function (o) { return o[0] === S.occ; })[0] || [0, 0, S.occLabel])[2]));
-    if (S.ideas) lines.push(L('Ideas: ', 'Ideas: ') + S.ideas);
+    if (S.itemsFrom) lines.push(L('Items: ', 'Artículos: ') + L(S.itemsFrom, { 'We shop for the items': 'Casa Eme los compra', 'Customer brings own items': 'Yo traigo mis artículos', 'A mix of both': 'Un poco de los dos' }[S.itemsFrom]));
+    if (S.ideas) lines.push(L(S.itemsFrom ? 'Inside: ' : 'Ideas: ', S.itemsFrom ? 'Adentro: ' : 'Ideas: ') + S.ideas);
     if (S.question) lines.push(L('Question: ', 'Pregunta: ') + S.question);
     if (S.budgetLabel) lines.push(L('Budget: ', 'Presupuesto: ') + S.budgetLabel);
     if (S.when) lines.push(L('Needed: ', 'Fecha: ') + S.when);
@@ -925,7 +1015,7 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
       type: S.kind || 'Question', name: S.name || '', email: S.contact || '', _replyto: S.contact || '',
       occasion: S.occLabel || '', who_its_for: S.who || '', ideas_or_question: S.ideas || S.question || '',
       budget: S.budgetLabel || '', needed_by: S.when || '', allergies: S.allergies || '',
-      suggested_basket: S.pick ? BASKETS[S.pick].en : '', cart_at_the_time: inCart || 'Empty',
+      items_from: S.itemsFrom || '', suggested_basket: S.pick ? BASKETS[S.pick].en : '', cart_at_the_time: inCart || 'Empty',
       language: lang === 'es' ? 'Español' : 'English', page: location.href
     };
   }
@@ -965,8 +1055,8 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
                                     'Avísanos de cualquier alergia y con gusto ajustamos tu canasta. Los productos empacados conservan su etiqueta original de ingredientes. No podemos garantizar que una canasta esté completamente libre de alérgenos, porque algunos productos se elaboran donde se manejan alérgenos comunes.'); },
     holiday: function () { return L('Holiday orders close **December 15**. We can dress any basket in holiday ribbon and greenery, and we offer bundle pricing for teachers, staff and clients.',
                                     'Los pedidos navideños cierran el **15 de diciembre**. Podemos decorar cualquier canasta con listón navideño y ramitas de pino, y tenemos precios de paquete para maestros, personal y clientes.'); },
-    custom: function () { return L('Yes! We build custom baskets around the person: birthdays, new babies, get-well, thank-yous and more. Tell me about them and I\'ll pass it along.',
-                                   '¡Sí! Armamos canastas personalizadas pensando en la persona: cumpleaños, bebés, pronta recuperación, agradecimientos y más. Cuéntame de esa persona y se lo paso al equipo.'); }
+    custom: function () { return L('Yes! We build custom baskets around the person: birthdays, new babies, get-well, thank-yous and more. You can also pick the exact items, or bring your own (even one item) and we\'ll wrap it. Tell me about them and I\'ll pass it along.',
+                                   '¡Sí! Armamos canastas personalizadas pensando en la persona: cumpleaños, bebés, pronta recuperación, agradecimientos y más. También puedes elegir los artículos exactos, o traer los tuyos (aunque sea uno) y nosotros los envolvemos. Cuéntame de esa persona y se lo paso al equipo.'); }
   };
   var KEYS = [
     ['holiday', /christmas|holiday|navidad|navide|diciembre|december|deadline|xmas/i],
@@ -975,6 +1065,7 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
     ['notice', /how soon|notice|rush|tomorrow|today|asap|same day|ma[ñn]ana|hoy|anticipaci|urgent/i],
     ['pay', /pay|cash ?app|venmo|square|card|pago|pagar|tarjeta/i],
     ['allergy', /allerg|alerg|gluten|nut|peanut|nuez|cacahuate|dairy|l[aá]cteo|vegan|diet/i],
+    ['byo', /own items|my items|bring|one item|single item|drop off|mis art[ií]culos|traer|traigo|un art[ií]culo/i],
     ['custom', /custom|personaliz|special|especial/i]
   ];
   function faqChips() {
@@ -985,6 +1076,7 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
     ];
   }
   function answer(key) {
+    if (key === 'byo') { byoStart(); return; }
     var chips = key === 'custom' ? [c(L('Plan a custom basket', 'Armar una personalizada'), customStart, true)].concat(faqChips().slice(1))
               : key === 'notice' ? [c(L('Leave my info', 'Dejar mis datos'), customStart, true)].concat(faqChips().slice(1)) : faqChips();
     bot(FAQ[key](), chips);
@@ -1034,7 +1126,9 @@ html.intro-on .ce-hbtn,html.intro-on .ce-hnudge{display:none}
   function openPanel(flow) {
     hideNudge(true);
     panel.hidden = false; btn.setAttribute('aria-expanded', 'true');
-    if (flow === 'custom') {
+    if (flow === 'byo') {
+      started = true; clearChips(); reset(); byoStart();
+    } else if (flow === 'custom') {
       started = true; clearChips(); reset();
       bot(L('Let\'s build something just for them.', 'Armemos algo especial para esa persona.')); customStart();
     } else if (!started) { started = true; home(true); }
