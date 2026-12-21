@@ -6,7 +6,7 @@ seo/algorithm-notes.md does not exist yet (Algorithm Watcher has not written it)
 ## (b) RECOVERY PLAN
 No drops: there is no earlier data (baseline week).
 - Blocker for Alex: Ubersuggest free plan lets 1 project only (taken by calcproject.org) and 3 reports/day. Either delete/replace the calcproject.org project, or upgrade, so casaemeliving.com can be tracked weekly.
-- SEO Fixer: the site is ONE page. Add separate pages (see queue) and list them in sitemap.xml; add LocalBusiness schema (San Antonio) and make sure the title/H1 say "gift baskets San Antonio".
+- SEO Fixer: the site is ONE page. Add separate pages (see queue) and list them in sitemap.xml; add LocalBusiness schema (San Antonio) and make sure the title/H1 say "gift baskets San Antonio". Fix applied 2026-12-21 (H1 updated; LocalBusiness schema and title were already present), PR branch seo-fixer-2026-12-21. Separate pages still belong to Content Writer.
 - Alex (not an agent): claim and complete the Google Business Profile and ask customers for Google reviews. This is the biggest local boost.
 
 ## (c) Quick wins (positions 5-20)
