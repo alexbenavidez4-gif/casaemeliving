@@ -1,17 +1,15 @@
 # Algorithm notes: casaemeliving
 
-## (a) Current status (2026-12-27)
+## (a) Current status (2026-12-30)
 - No Google core or spam update is rolling out now.
-- December 2026 core update: Dec 2 to Dec 18. Done. December spam update: Dec 8 to 9. Done.
-- January 2027 core update: announced, no start date yet. Content assessment, including freshness. https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp
-- No new confirmed Google or Bing change found since 2026-12-23. One item missed last time is added to the log (rater guidelines, Dec 10).
+- January 2027 core update: announced, not started (checked 12-30). Looks at content, including freshness. https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp
+- Date note: the December core update page is dated from its Nov 24 preannouncement; the update itself ran Dec 2 to Dec 18. https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X
+- No new confirmed Google change since 12-27 (documentation changelog's latest entry seen: 12-11). No new December Bing post found in searches.
 
 ## (b) Recommended actions
-- HIGH, Alex: switch off 'CasaEme SEO Fixer' before Mon 12-28 1:37 PM CT.
-- HIGH, Alex: merge or decline PR #2 (heading says gift baskets in San Antonio). Still open.
-- MEDIUM, Site Agent: Valentine's content is due by Jan 10 (per keyword plan). Only real products.
-- MEDIUM, Alex: complete the Google Business Profile and ask customers for reviews.
-- MEDIUM, Site Agent: never make old pages look new. Change a date or 'Last reviewed' only after a real check or change. Raters now score faked dates Low (rater guidelines are not a direct ranking signal). https://searchenginejournal.com/googles-rater-guidelines-add-guidance-on-old-pages-fake-dates/601118
+- HIGH, Alex: merge PR #3 after Monica checks it (Valentine page due by 01-10).
+- MEDIUM, Alex: the home page still shows holiday baskets as 'This season'. Confirm what it should say now.
+- MEDIUM, Alex: Google Business Profile and honest customer reviews. https://support.google.com/business/answer/7091
 
 ## (c) Log of confirmed changes (newest first; never delete)
 - 2026-12-18 Google: December core update finished (started Dec 2). Confirmed. https://status.search.google.com/summary
@@ -29,6 +27,20 @@
 - 2026-12-27 Reported: Google notified some ad platforms that AI agents / agentic browsers are prohibited. AdSense not named. Until clear, do not have agents operate AdSense account screens. https://www.seroundtable.com/google-ads-ai-agents-block-42835.html
 
 ## Earlier status and actions (kept)
+
+### 2026-12-27
+#### Current status (2026-12-27)
+- No Google core or spam update is rolling out now.
+- December 2026 core update: Dec 2 to Dec 18. Done. December spam update: Dec 8 to 9. Done.
+- January 2027 core update: announced, no start date yet. Content assessment, including freshness. https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp
+- No new confirmed Google or Bing change found since 2026-12-23. One item missed last time is added to the log (rater guidelines, Dec 10).
+
+#### Recommended actions
+- HIGH, Alex: switch off 'CasaEme SEO Fixer' before Mon 12-28 1:37 PM CT.
+- HIGH, Alex: merge or decline PR #2 (heading says gift baskets in San Antonio). Still open.
+- MEDIUM, Site Agent: Valentine's content is due by Jan 10 (per keyword plan). Only real products.
+- MEDIUM, Alex: complete the Google Business Profile and ask customers for reviews.
+- MEDIUM, Site Agent: never make old pages look new. Change a date or 'Last reviewed' only after a real check or change. Raters now score faked dates Low (rater guidelines are not a direct ranking signal). https://searchenginejournal.com/googles-rater-guidelines-add-guidance-on-old-pages-fake-dates/601118
 
 ### 2026-12-23
 #### (a) Current status (2026-12-23)

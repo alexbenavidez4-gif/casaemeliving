@@ -1,5 +1,18 @@
 # Cross-site playbook (newest first; never delete)
 
+## 2026-12-30
+Still no change on any site can be shown to have moved rankings: each has at most one comparable measurement.
+
+### Lessons from the other sites
+- CasaEme to note from CalcProject: check shown prices and facts against the real menu before publishing. (Strong practice; no ranking effect measured)
+- FuelHaulers: very specific phrases are its nearest to page one. Occasion-plus-city pages may be worth testing one at a time, with real items only. (Weak, one reading)
+
+### Shared priorities to Jan 13
+1. Get waiting changes merged, then count results from the merge date.
+2. Improve thin or near-copy pages before adding new ones.
+3. Honest dates and checked facts ahead of the January core update.
+4. Add a second rank measurement, so changes can start to be judged.
+
 ## 2026-12-27
 Still no proven cause of any ranking change: only one measurement per site at most.
 
